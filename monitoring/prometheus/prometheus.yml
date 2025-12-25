@@ -1,0 +1,37 @@
+# Prometheus 配置文件
+global:
+  scrape_interval: 15s          # 抓取频率
+  evaluation_interval: 15s      # 规则评估频率
+  external_labels:
+    monitor: 'cloud-project-monitor'
+
+# 告警管理器配置
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+# 告警规则文件
+rule_files:
+  - "alert.rules.yml"
+
+# 抓取配置
+scrape_configs:
+  # Prometheus 自身监控
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # 用户认证服务监控
+  - job_name: 'auth-service'
+    static_configs:
+      - targets: ['auth-service:5001']
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # 时间信息服务监控
+  - job_name: 'time-service'
+    static_configs:
+      - targets: ['time-service:5002']
+    metrics_path: /metrics
+    scrape_interval: 15s

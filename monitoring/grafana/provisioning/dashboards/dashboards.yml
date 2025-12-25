@@ -1,0 +1,14 @@
+# Grafana 仪表板提供程序配置
+apiVersion: 1
+
+providers:
+  - name: 'Cloud Project Dashboards'
+    orgId: 1
+    folder: ''
+    folderUid: ''
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
